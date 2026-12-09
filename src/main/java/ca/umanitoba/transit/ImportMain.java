@@ -107,7 +107,7 @@ public final class ImportMain {
         System.out.println("--validate checks the nine CSV headers offline; no database connection.");
     }
 
-    private static void resetSchema(Connection connection) throws IOException, SQLException {
+    public static void resetSchema(Connection connection) throws IOException, SQLException {
         if (!Files.isRegularFile(SCHEMA_FILE)) {
             throw new IllegalStateException("Cannot find " + SCHEMA_FILE.toAbsolutePath());
         }
@@ -121,6 +121,28 @@ public final class ImportMain {
             }
         }
         System.out.println("Dropped old transit tables and created the fresh 9-table schema in " + SCHEMA + ".");
+    }
+
+    public static void loadAll(Connection connection, Path directory) throws IOException, SQLException {
+        for (Input input : INPUTS) {
+            input.validateHeader(directory);
+        }
+        System.out.println("Validated all nine CSV headers in " + directory);
+
+        try (Statement statement = connection.createStatement()) {
+            for (Input input : INPUTS) {
+                input.verifyColumnsExist(statement);
+            }
+        }
+
+        for (Input input : INPUTS) {
+            if (!input.resumable && getRowCount(connection, input.table) > 0) {
+                System.out.println(input.table + " already loaded; skipping.");
+                continue;
+            }
+            input.loader.load(connection, directory.resolve(input.file));
+        }
+        System.out.println("All nine tables populated successfully.");
     }
 
     private static long getRowCount(Connection connection, String table) throws SQLException {
