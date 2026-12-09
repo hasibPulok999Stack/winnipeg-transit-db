@@ -17,7 +17,7 @@ public class Main {
         System.out.println("Connected to SQL Server!");
 
         while (true) {
-            System.out.println("\n===== Winnipeg Transit Analytics =====");
+            System.out.println("\n===== Winnipeg Transit Analytics =====\n");
             System.out.println("1. Which routes run latest on average?");
             System.out.println("2. How does weather affect punctuality?");
             System.out.println("3. Are holidays and weekends different?");
