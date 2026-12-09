@@ -9,12 +9,7 @@ A Java command-line application for analyzing Winnipeg Transit data using Micros
 - Java 11+ (Maven is bundled in `./apache-maven-3.9.16`)
 - Access to Uranium SQL Server (`auth.cfg`)
 
-## Getting Started
 
-```bash
-git clone https://github.com/AAAnjalz/COMP3380-package.git
-cd COMP3380-package
-```
 
 Run all commands from this folder.
 
